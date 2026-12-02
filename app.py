@@ -1,5 +1,5 @@
 import os
-import psycopg2
+import psycopg
 from flask import Flask, jsonify
 from flask_cors import CORS
 
@@ -7,7 +7,7 @@ app = Flask(__name__)
 CORS(app)
 
 def get_db():
-    return psycopg2.connect(os.environ.get("DATABASE_URL"))
+    return psycopg.connect(os.environ.get("DATABASE_URL"))
 
 @app.route("/")
 def home():
