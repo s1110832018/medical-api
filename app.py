@@ -30,7 +30,7 @@ def chat():
     data = request.get_json() or {}
     messages = data.get("messages", [])
     res = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="llama-3.1-8b-instant",
         messages=[
             {"role": "system", "content": "你是醫護端即時通報的AI助手，用繁體中文，語氣溫柔安撫。主動追問傷者狀況：意識、呼吸、出血、疼痛位置、發生時間。每次只問1-2個問題，不要一次問完。"},
             *messages
